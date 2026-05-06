@@ -1,8 +1,20 @@
 {
-  "image": "mcr.microsoft.com/devcontainers/universal:2",
+  "name": "Node.js & Angular",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:22",
   "features": {
     "ghcr.io/devcontainers-extra/features/angular-cli:2": {
-        "version": "latest"
+      "version": "latest"
+    }
+  },
+  "forwardPorts": [4200],
+  "postCreateCommand": "node --version && ng version",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "angular.ng-template",
+        "dbaeumer.vscode-eslint",
+        "esbenp.prettier-vscode"
+      ]
     }
   }
 }
